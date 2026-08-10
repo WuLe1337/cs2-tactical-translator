@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 翻译 HUD</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body {
+      background: transparent !important;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    /* 对局模式：彻底移除 -webkit-app-region: drag 干扰，达到 100% 无死角鼠标穿透，同时隐藏鼠标指针以免遮挡准心 */
+    body.in-game, body.in-game * {
+      -webkit-app-region: no-drag !important;
+      cursor: none !important;
+    }
+    .hud-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      gap: 6px;
+      box-sizing: border-box;
+      
+      /* 双层高对比边缘设计：外层亮色微弱边框，内层纯黑 1px 细线，外加柔和阴影，确保在 CS2 亮图/暗图下都有完美辨识度 */
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(8, 9, 13, 0.45); /* 适度降噪底色，帮助提升聊天和输入框辨识度 */
+      box-shadow: 
+        inset 0 0 0 1px rgba(0, 0, 0, 0.85), /* 内层黑边 */
+        0 6px 24px rgba(0, 0, 0, 0.65);       /* 阴影 */
+    }
+    .hud-header-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hud-grip {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 6px;
+      font-size: 11px;
+      color: var(--accent-gold);
+      background: rgba(18, 20, 30, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent-gold-dim);
+      border-radius: 10px;
+      cursor: move;
+    }
+    body.in-settings .hud-grip {
+      display: flex;
+      -webkit-app-region: drag;
+    }
+    /* 语言选择栏 */
+    .hud-langs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .hud-langs::-webkit-scrollbar { display: none; }
+    .hud-lang-btn {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(18, 20, 30, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hud-lang-btn.active {
+      background: var(--accent-gold-dim);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+    /* 消息流 (完全无底色透明) */
+    .hud-feed {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: transparent;
+      padding: 2px;
+    }
+    .hud-msg-item {
+      font-size: 11px;
+      line-height: 1.4;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(18, 20, 30, 0.88);
+      backdrop-filter: blur(10px);
+      border-left: 3px solid var(--accent-ct);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      -webkit-app-region: no-drag;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hud-msg-item.fade-out {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    .hud-msg-item.all { border-left-color: var(--accent-red); }
+    .hud-msg-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+    .hud-tag-all { background: var(--accent-red-dim); color: var(--accent-red); }
+    .hud-tag-team { background: var(--accent-ct-dim); color: var(--accent-ct); }
+    .hud-lang-tag {
+      font-size: 9px;
+      background: rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+    .hud-msg-trans {
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    /* 输入框 */
+    .hud-input-wrap {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      -webkit-app-region: no-drag;
+    }
+    #hud-input {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 11px;
+      background: rgba(18, 20, 30, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    #hud-input::placeholder {
+      color: #9da2b8 !important;
+      opacity: 0.9 !important;
+    }
+    #hud-input:focus { border-color: var(--accent-gold); }
+    .hud-btn-send {
+      padding: 0 14px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent-gold);
+      color: #0a0b10;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-body">
+    <div class="hud-header-line">
+      <!-- 拖拽把手 -->
+      <div class="hud-grip" title="按住拖动悬浮框位置">⋮⋮</div>
+    </div>
+
+    <!-- 战场实时消息流 -->
+    <div id="hud-feed" class="hud-feed"></div>
+
+    <!-- 极简输入框 -->
+    <div class="hud-input-wrap">
+      <input type="text" id="hud-input" placeholder="Type text... Press Enter to translate & auto-copy" />
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="data/gamerDictionary.js"></script>
+  <script src="hud.js"></script>
+</body>
+</html>

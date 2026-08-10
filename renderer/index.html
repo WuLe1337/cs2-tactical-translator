@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 翻译助手 — 主控制面板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 标题栏 (支持拖拽移动窗口) -->
+  <div id="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-logo" style="display:flex; align-items:center; gap:8px;">
+        <span class="logo-text" style="font-weight:600; font-size:13px; color:var(--text-primary);">CS2文本翻译工具</span>
+        <span id="titlebar-hint" style="font-size:11px; color:var(--text-muted); font-weight:normal; margin-left:4px;">(游戏内按 Ins 键隐藏/唤醒面板)</span>
+      </div>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-close" class="tb-btn tb-close" title="退出软件">✕</button>
+    </div>
+  </div>
+
+  <!-- 主导航栏 (2个核心选项: 系统设置、关于) -->
+  <nav id="navbar">
+    <button class="nav-btn active" data-tab="settings">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label">系统设置</span>
+    </button>
+    <button class="nav-btn" data-tab="about">
+      <span class="nav-icon">ℹ️</span>
+      <span class="nav-label">关于与按键</span>
+    </button>
+  </nav>
+
+  <!-- 内容区域 -->
+  <main id="content">
+    <!-- ── Tab 1: 系统设置 ── -->
+    <section id="tab-settings" class="tab-panel active">
+      <div class="panel-header">
+        <h2>⚙️ 悬浮框与参数设置</h2>
+        <p class="panel-desc">调节小悬浮框透明度、尺寸与路径设置</p>
+      </div>
+
+      <!-- 软件界面语言选择 (可折叠抽屉) -->
+      <div class="settings-group collapsible-group" id="group-ui-lang">
+        <div class="collapsible-header" id="toggle-ui-lang">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label class="setting-label" id="lbl-ui-lang" style="margin:0; cursor:pointer;">软件界面语言 (Interface Language):</label>
+            <span class="selected-badge" id="current-ui-badge">🇨🇳 简体中文</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="collapsible-content" id="content-ui-lang">
+          <div class="setting-row" style="gap:6px; flex-wrap:wrap; display:flex; padding-top:10px;">
+            <button class="ui-lang-btn active" data-uilang="zh-CN">🇨🇳 简体中文</button>
+            <button class="ui-lang-btn" data-uilang="zh-TW">🇹🇼 繁體中文</button>
+            <button class="ui-lang-btn" data-uilang="en">🇺🇸 English</button>
+            <button class="ui-lang-btn" data-uilang="ru">🇷🇺 Русский</button>
+            <button class="ui-lang-btn" data-uilang="pt">🇵🇹 Português</button>
+            <button class="ui-lang-btn" data-uilang="es">🇪🇸 Español</button>
+            <button class="ui-lang-btn" data-uilang="de">🇩🇪 Deutsch</button>
+            <button class="ui-lang-btn" data-uilang="fr">🇫🇷 Français</button>
+            <button class="ui-lang-btn" data-uilang="pl">🇵🇱 Polski</button>
+            <button class="ui-lang-btn" data-uilang="tr">🇹🇷 Türkçe</button>
+            <button class="ui-lang-btn" data-uilang="ja">🇯🇵 日本語</button>
+            <button class="ui-lang-btn" data-uilang="ko">🇰🇷 한국어</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 默认目标语言选择 (可折叠抽屉) -->
+      <div class="settings-group collapsible-group" id="group-target-lang">
+        <div class="collapsible-header" id="toggle-target-lang">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label class="setting-label" id="lbl-target-lang" style="margin:0; cursor:pointer;">打字翻译默认目标语言:</label>
+            <span class="selected-badge" id="current-target-badge">🇬🇧 英语</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="collapsible-content" id="content-target-lang">
+          <div class="setting-row" style="gap:6px; flex-wrap:wrap; display:flex; padding-top:10px;">
+            <button class="target-lang-btn active" data-lang="en">🇬🇧 英语</button>
+            <button class="target-lang-btn" data-lang="ru">🇷🇺 俄语</button>
+            <button class="target-lang-btn" data-lang="pt">🇵🇹 葡萄牙语</button>
+            <button class="target-lang-btn" data-lang="es">🇪🇸 西班牙语</button>
+            <button class="target-lang-btn" data-lang="de">🇩🇪 德语</button>
+            <button class="target-lang-btn" data-lang="fr">🇫🇷 法语</button>
+            <button class="target-lang-btn" data-lang="pl">🇵🇱 波兰语</button>
+            <button class="target-lang-btn" data-lang="tr">🇹🇷 土耳其语</button>
+            <button class="target-lang-btn" data-lang="sv">🇸🇪 瑞典语</button>
+            <button class="target-lang-btn" data-lang="da">🇩🇰 丹麦语</button>
+            <button class="target-lang-btn" data-lang="uk">🇺🇦 乌克兰语</button>
+            <button class="target-lang-btn" data-lang="ja">🇯🇵 日语</button>
+            <button class="target-lang-btn" data-lang="ko">🇰🇷 韩语</button>
+            <button class="target-lang-btn" data-lang="vi">🇻🇳 越南语</button>
+            <button class="target-lang-btn" data-lang="th">🇹🇭 泰语</button>
+            <button class="target-lang-btn" data-lang="id">🇮🇩 印尼语</button>
+            <button class="target-lang-btn" data-lang="ar">🇦🇪 阿拉伯语</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 悬浮框透明度调节 -->
+      <div class="settings-group">
+        <label class="setting-label" id="lbl-opacity">小悬浮框透明度调节:</label>
+        <div class="setting-row">
+          <input type="range" id="setting-opacity" class="setting-range" min="20" max="100" value="90">
+          <span id="opacity-value" class="range-value">90%</span>
+        </div>
+      </div>
+
+      <!-- 悬浮框尺寸调节 -->
+      <div class="settings-group">
+        <label class="setting-label" id="lbl-scale">小悬浮框尺寸调节 (缩放比例):</label>
+        <div class="setting-row">
+          <input type="range" id="setting-scale" class="setting-range" min="80" max="160" value="100">
+          <span id="scale-value" class="range-value">100%</span>
+        </div>
+      </div>
+
+      <!-- 全局打字快捷键设置 (交互式物理按键录制框) -->
+      <div class="settings-group">
+        <label class="setting-label" id="lbl-hotkey">游戏内唤醒打字快捷键 (点击下方输入框并按下物理键盘任意键):</label>
+        <div class="setting-row">
+          <input type="text" id="setting-hotkey-input" class="setting-input" readonly value="Alt+T" placeholder="点击此处，按下键盘任意按键..." style="font-weight:bold; color:var(--accent-gold); text-align:center; cursor:pointer;">
+          <button id="btn-set-hotkey" class="btn-sm">应用按键</button>
+        </div>
+      </div>
+
+      <!-- 面板显示/隐藏快捷键设置 -->
+      <div class="settings-group">
+        <label class="setting-label" id="lbl-toggle-hotkey">游戏内唤醒/隐藏大面板快捷键 (点击下方输入框并按下物理键盘任意键):</label>
+        <div class="setting-row">
+          <input type="text" id="setting-toggle-hotkey-input" class="setting-input" readonly value="Insert" placeholder="点击此处，按下键盘任意按键..." style="font-weight:bold; color:var(--accent-gold); text-align:center; cursor:pointer;">
+          <button id="btn-set-toggle-hotkey" class="btn-sm">应用按键</button>
+        </div>
+      </div>
+
+      <!-- console.log 日志路径 -->
+      <div class="settings-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label class="setting-label" id="lbl-logpath" style="margin:0;">CS2 console.log 文件路径:</label>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-auto-detect-setting" class="btn-sm" style="padding:3px 8px; font-size:11px; background:rgba(255,255,255,0.06); border-color:var(--border);">🔍 自动检测路径</button>
+            <button id="btn-browse-logpath" class="btn-sm" style="padding:3px 8px; font-size:11px; background:rgba(255,255,255,0.06); border-color:var(--border);">📁 手动选择文件</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <input type="text" id="setting-logpath" class="setting-input" placeholder="选择或粘贴 console.log 绝对路径...">
+          <button id="btn-set-logpath" class="btn-sm">保存</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:11px;">
+          <div id="log-status" class="log-status disconnected" style="display:flex; align-items:center; gap:6px;">
+            <span class="status-dot"></span>
+            <span class="status-text" id="status-text">未连接</span>
+          </div>
+          <span style="color:var(--text-muted);" id="condebug-hint-box">请确保 CS2 启动选项已添加 <code style="background:rgba(255,255,255,0.1); padding:1px 5px; border-radius:3px; color:var(--accent-gold); font-family:monospace;">-condebug</code></span>
+        </div>
+      </div>
+
+      <!-- 退出应用按钮 -->
+      <div class="settings-group" style="margin-top:24px; padding-top:14px; border-top:1px solid var(--border);">
+        <button id="btn-quit-app" class="btn-sm" style="width:100%; padding:10px; background:var(--accent-red-dim); border-color:var(--accent-red); color:var(--accent-red); font-weight:700; font-size:13px; cursor:pointer;">
+          ❌ 彻底退出 CS2文本翻译工具
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Tab 3: 关于软件 ── -->
+    <section id="tab-about" class="tab-panel">
+      <div class="panel-header">
+        <h2 id="about-title">ℹ️ 快捷键与使用说明</h2>
+        <p class="panel-desc" id="about-desc">电竞级 CS2 原生战术助手快捷键指南</p>
+      </div>
+
+      <div id="about-card-box" style="background:var(--bg-glass); border:1px solid var(--border); border-radius:10px; padding:14px; line-height:1.6; font-size:12px;">
+      </div>
+      
+      <!-- 作者卡片 -->
+      <div id="author-card" style="margin-top:14px; background:var(--bg-glass); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; gap:14px; align-items:center;">
+          <img src="avatar.jpg" style="width:48px; height:48px; border-radius:50%; border:2px solid var(--accent-gold); object-fit:cover; flex-shrink:0;" />
+          <div style="flex:1; display:flex; flex-direction:column; gap:2px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <span style="font-size:10px; color:var(--text-muted); font-weight:bold; margin-right:4px;" id="author-role-label">作者:</span>
+                <strong style="font-size:14px; color:var(--accent-gold);">WuLe</strong>
+              </div>
+              <span style="font-size:10px; background:var(--accent-green-dim); color:var(--accent-green); padding:2px 6px; border-radius:10px; font-weight:bold; border:1px solid rgba(45, 212, 168, 0.2);" id="author-tag">完全免费 & 开源</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-secondary); display:flex; flex-direction:column; gap:1px;">
+              <div>📧 <span id="author-email-label">联系邮箱:</span> <span style="color:var(--text-primary); font-family:monospace; user-select:text;">wule1337@qq.com</span></div>
+              <div>💬 <span id="author-qq-label">QQ交流群:</span> <span style="color:var(--text-primary); font-family:monospace; user-select:text;">710310514</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- 免责与开源声明 -->
+        <div style="font-size:10.5px; color:var(--text-muted); border-top:1px solid rgba(255,255,255,0.05); padding-top:8px; line-height:1.5; text-align:justify;" id="author-statement">
+          本工具为完全免费、开源的个人辅助工具，严禁任何个人或团队进行二次修改、打包后以任何形式收费。若您是付费购买获取的本软件，请立即发起退款。
+        </div>
+      </div>
+
+      <!-- 打赏支持区块 -->
+      <div id="donate-card" style="margin-top:14px; background:var(--bg-glass); border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <div style="text-align:center; margin-bottom:12px;">
+          <span style="font-size:13px; color:var(--accent-gold); font-weight:600;" id="donate-title">☕ 如果觉得软件好用，欢迎请作者喝杯咖啡</span>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="donate-subtitle">完全自愿，随缘赞赏 💛</div>
+        </div>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <!-- 微信赞赏 -->
+          <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+            <img src="donate_wechat.jpg" onclick="document.getElementById('qr-zoomed-img').src=this.src; document.getElementById('qr-zoom-overlay').style.display='flex';" style="width:160px; height:160px; border-radius:8px; border:1px solid var(--border); object-fit:cover; cursor:zoom-in; transition:transform 0.15s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'" />
+            <span style="font-size:11px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;" id="donate-wechat-label">
+              <span style="color:#07C160;">💚</span> 微信赞赏
+            </span>
+            <span class="zoom-hint" style="font-size:9.5px; color:var(--text-muted); cursor:pointer;" onclick="document.getElementById('qr-zoomed-img').src=this.previousElementSibling.previousElementSibling.src; document.getElementById('qr-zoom-overlay').style.display='flex';">🔍 点击图片放大</span>
+          </div>
+          <!-- 加密钱包 -->
+          <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+            <img src="donate_crypto.jpg" onclick="document.getElementById('qr-zoomed-img').src=this.src; document.getElementById('qr-zoom-overlay').style.display='flex';" style="width:160px; height:160px; border-radius:8px; border:1px solid var(--border); object-fit:cover; cursor:zoom-in; transition:transform 0.15s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'" />
+            <span style="font-size:11px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;" id="donate-crypto-label">
+              <span>🔴</span> USDT (TRC20)
+            </span>
+            <span class="zoom-hint" style="font-size:9.5px; color:var(--text-muted); cursor:pointer;" onclick="document.getElementById('qr-zoomed-img').src=this.previousElementSibling.previousElementSibling.src; document.getElementById('qr-zoom-overlay').style.display='flex';">🔍 点击图片放大</span>
+            <div style="display:flex; align-items:center; gap:4px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:6px; padding:3px 6px; max-width:160px; margin-top:2px;">
+              <span style="font-size:9px; color:var(--text-muted); font-family:monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; user-select:text;" id="crypto-address-text">TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL</span>
+              <button id="btn-copy-address" onclick="navigator.clipboard.writeText('TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL').then(()=>{this.textContent='✓';setTimeout(()=>{this.textContent='⧉'},1200)})" style="background:none; border:none; color:var(--accent-gold); cursor:pointer; font-size:12px; padding:0; flex-shrink:0;" title="复制地址">⧉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- 首次启动软件界面语言选择 Modal 对话框 -->
+  <div id="first-run-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card" style="position:relative;">
+      <button id="btn-close-first-run" class="tb-btn tb-close" style="position:absolute; top:12px; right:14px; background:transparent; border:none; color:var(--text-muted); font-size:16px; cursor:pointer;" title="退出软件">✕</button>
+      <div class="modal-header">
+        <span class="modal-icon" style="font-size:20px;">🌐</span>
+        <h3 id="first-run-title">请选择软件界面语言 / Choose Interface Language</h3>
+      </div>
+      <p id="first-run-desc" class="modal-desc">欢迎使用 CS2 文本翻译工具，请选择您偏好的软件界面语言：</p>
+
+      <div class="ui-lang-options" style="max-height:220px; overflow-y:auto;">
+        <button class="ui-lang-option-btn active" data-uilang="zh-CN">
+          <span class="flag">🇨🇳</span>
+          <span class="name">简体中文</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="zh-TW">
+          <span class="flag">🇹🇼</span>
+          <span class="name">繁體中文</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="en">
+          <span class="flag">🇺🇸</span>
+          <span class="name">English</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="ru">
+          <span class="flag">🇷🇺</span>
+          <span class="name">Русский</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="pt">
+          <span class="flag">🇵🇹</span>
+          <span class="name">Português</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="es">
+          <span class="flag">🇪🇸</span>
+          <span class="name">Español</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="de">
+          <span class="flag">🇩🇪</span>
+          <span class="name">Deutsch</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="fr">
+          <span class="flag">🇫🇷</span>
+          <span class="name">Français</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="pl">
+          <span class="flag">🇵🇱</span>
+          <span class="name">Polski</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="tr">
+          <span class="flag">🇹🇷</span>
+          <span class="name">Türkçe</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="ja">
+          <span class="flag">🇯🇵</span>
+          <span class="name">日本語</span>
+        </button>
+        <button class="ui-lang-option-btn" data-uilang="ko">
+          <span class="flag">🇰🇷</span>
+          <span class="name">한국어</span>
+        </button>
+      </div>
+
+      <div id="first-run-guide-step" style="display:none; max-height:280px; overflow-y:auto; font-size:12.5px; line-height:1.6; color:var(--text-secondary); margin-bottom:14px; text-align:left; background:rgba(0,0,0,0.2); padding:14px; border-radius:8px; border:1px solid var(--border);"></div>
+
+      <button id="btn-confirm-first-run" class="modal-confirm-btn">确定并进入软件 / Confirm</button>
+    </div>
+  </div>
+
+  <!-- 二维码放大查看 Overlay -->
+  <div id="qr-zoom-overlay" class="modal-overlay" style="display:none; justify-content:center; align-items:center; z-index:10000; cursor:zoom-out; background:rgba(10, 11, 16, 0.95);" onclick="this.style.display='none'">
+    <div style="background:var(--bg-glass); border:2px solid var(--accent-gold); border-radius:12px; padding:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.5); position:relative; max-width:90%; max-height:90%;">
+      <img id="qr-zoomed-img" src="" style="width:280px; height:280px; border-radius:8px; display:block; margin:0 auto 10px;" />
+      <span style="font-size:12px; color:var(--text-secondary); font-weight:bold;" id="qr-zoom-label">点击任意处关闭 / Click anywhere to close</span>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
