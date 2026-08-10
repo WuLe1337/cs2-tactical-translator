@@ -178,6 +178,39 @@ A: The app reads a local log file, calls Google Translate, and registers global 
 
 ---
 
+## Auto Build & Release
+
+Push a `v*` tag and GitHub Actions will automatically build and publish a Release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+In a few minutes, the **Releases** page will contain the installer (`.exe`) and portable ZIP (`.zip`).
+
+---
+
+## 💰 Sponsorship
+
+This software is completely free and open-source. If you find it useful, consider buying the author a coffee ☕
+
+### GitHub Sponsors
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/YOUR_GITHUB_USERNAME)
+
+> Once the author activates GitHub Sponsors, replace `YOUR_GITHUB_USERNAME` in the link above.
+
+### WeChat Rewards / USDT (TRC20)
+
+| WeChat Rewards | USDT (TRC20) |
+|----------------|--------------|
+| ![WeChat Rewards](renderer/donate_wechat.jpg) | ![USDT (TRC20)](renderer/donate_crypto.jpg) |
+
+USDT wallet address: `TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL`
+
+---
+
 ## License
 
 1. This software is **completely free**. Developed independently by WuLe and released open-source.

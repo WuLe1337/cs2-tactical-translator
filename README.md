@@ -152,7 +152,12 @@ npm run dist
 ├── preload.js           # Electron 安全桥接（contextIsolation 模式）
 ├── installer.nsh        # NSIS 自定义安装/卸载脚本
 ├── package.json         # 项目配置与打包规则
+├── package-lock.json    # 依赖锁定文件
+├── LICENSE              # 开源协议
 ├── icon.ico             # 应用图标
+├── .github/
+│   └── workflows/
+│       └── build.yml    # GitHub Actions：打 tag 自动构建并发布 Release
 ├── renderer/
 │   ├── index.html       # 主控面板 HTML
 │   ├── app.js           # 主控面板前端逻辑（i18n、设置、聊天历史）
@@ -176,6 +181,39 @@ A：Google 翻译接口限速或网络超时（3.5 秒限制），会直接返�
 
 **Q：杀毒软件报警？**  
 A：程序读取本地日志文件 + 调用 Google 翻译 + 注册全局快捷键，这三个行为会触发部分杀毒软件的启发式报警。程序本身完全开源，代码可在本仓库自行审计和编译。如果不放心，可以 `clone` 下来自己 `npm run dist` 打一个包来安装使用。
+
+---
+
+## 发布新版本（自动构建）
+
+推送一个 `v*` 标签即可触发 GitHub Actions 自动打包并发布 Release：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+等待几分钟后，仓库 **Releases** 页面就会出现带安装包（`.exe`）和免安装版（`.zip`）的发布，无需本地打包。
+
+---
+
+## 💰 赞助支持
+
+本软件完全免费开源，你的支持是作者持续更新的动力。如果觉得好用，欢迎赞助一杯咖啡 ☕
+
+### GitHub Sponsors
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/YOUR_GITHUB_USERNAME)
+
+> 作者已开通 GitHub Sponsors 后，将上方链接中的 `YOUR_GITHUB_USERNAME` 替换为作者用户名即可。
+
+### 微信赞赏 / USDT (TRC20)
+
+| 微信赞赏 | USDT (TRC20) |
+|----------|--------------|
+| ![微信赞赏](renderer/donate_wechat.jpg) | ![USDT (TRC20)](renderer/donate_crypto.jpg) |
+
+USDT 钱包地址：`TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL`
 
 ---
 
