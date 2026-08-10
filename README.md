@@ -209,11 +209,14 @@ git push origin v1.0.0
 
 ### 微信赞赏 / USDT (TRC20)
 
-| 微信赞赏 | USDT (TRC20) |
-|----------|--------------|
-| ![微信赞赏](renderer/donate_wechat.jpg) | ![USDT (TRC20)](renderer/donate_crypto.jpg) |
+<p align="center">
+  <img src="renderer/donate_wechat.jpg" width="220" alt="微信赞赏" title="微信赞赏" />
+  <img src="renderer/donate_crypto.jpg" width="220" alt="USDT (TRC20)" title="USDT (TRC20)" />
+</p>
 
-USDT 钱包地址：`TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL`
+<p align="center">💚 微信赞赏 ｜ 🔴 USDT (TRC20)</p>
+
+<p align="center">USDT 钱包地址：<code>TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL</code></p>
 
 ---
 

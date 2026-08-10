@@ -203,11 +203,14 @@ This software is completely free and open-source. If you find it useful, conside
 
 ### WeChat Rewards / USDT (TRC20)
 
-| WeChat Rewards | USDT (TRC20) |
-|----------------|--------------|
-| ![WeChat Rewards](renderer/donate_wechat.jpg) | ![USDT (TRC20)](renderer/donate_crypto.jpg) |
+<p align="center">
+  <img src="renderer/donate_wechat.jpg" width="220" alt="WeChat Rewards" title="WeChat Rewards" />
+  <img src="renderer/donate_crypto.jpg" width="220" alt="USDT (TRC20)" title="USDT (TRC20)" />
+</p>
 
-USDT wallet address: `TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL`
+<p align="center">💚 WeChat Rewards ｜ 🔴 USDT (TRC20)</p>
+
+<p align="center">USDT wallet address: <code>TUCX7NwfcSbomBkwKv7PSEPoQuwU2aHQxL</code></p>
 
 ---
 
