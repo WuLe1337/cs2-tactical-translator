@@ -1,4 +1,4 @@
-# CS2 战术翻译助手
+﻿# CS2 战术翻译助手
 
 > **完全免费、开源、无后台联网上传，本地 + Google 翻译引擎驱动。**  
 > 专为 Counter-Strike 2 国际服对局打造的实时聊天翻译 + 战术口语一键发送工具。
@@ -203,9 +203,9 @@ git push origin v1.0.0
 
 ### GitHub Sponsors
 
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/YOUR_GITHUB_USERNAME)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/WuLe1337)
 
-> 作者已开通 GitHub Sponsors 后，将上方链接中的 `YOUR_GITHUB_USERNAME` 替换为作者用户名即可。
+> 作者已开通 GitHub Sponsors 后，将上方链接中的 `WuLe1337` 替换为作者用户名即可。
 
 ### 微信赞赏 / USDT (TRC20)
 

@@ -1,4 +1,4 @@
-# CS2 Tactical Translator
+﻿# CS2 Tactical Translator
 
 > **100% free, open-source, zero background data upload. Powered by local dictionary + Google Translate.**  
 > A real-time chat translator and tactical callout tool built specifically for Counter-Strike 2 international matchmaking.
@@ -197,9 +197,9 @@ This software is completely free and open-source. If you find it useful, conside
 
 ### GitHub Sponsors
 
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/YOUR_GITHUB_USERNAME)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/WuLe1337)
 
-> Once the author activates GitHub Sponsors, replace `YOUR_GITHUB_USERNAME` in the link above.
+> Once the author activates GitHub Sponsors, replace `WuLe1337` in the link above.
 
 ### WeChat Rewards / USDT (TRC20)
 
