@@ -3,6 +3,8 @@
 > **100% free, open-source, zero background data upload. Powered by local dictionary + Google Translate.**  
 > A real-time chat translator and tactical callout tool built specifically for Counter-Strike 2 international matchmaking.
 
+**📧 Email**: wule1337@qq.com ｜ **💬 QQ Group**: 710310514 ｜ **☕ Sponsorship**: see bottom
+
 ---
 
 ## What does it do?
