@@ -199,7 +199,7 @@ This software is completely free and open-source. If you find it useful, conside
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/WuLe1337)
 
-> Once the author activates GitHub Sponsors, replace `WuLe1337` in the link above.
+> Once the author activates GitHub Sponsors, this link works automatically.
 
 ### WeChat Rewards / USDT (TRC20)
 

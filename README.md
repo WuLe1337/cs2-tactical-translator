@@ -205,7 +205,7 @@ git push origin v1.0.0
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-ff69b4)](https://github.com/sponsors/WuLe1337)
 
-> 作者已开通 GitHub Sponsors 后，将上方链接中的 `WuLe1337` 替换为作者用户名即可。
+> 作者可在 GitHub 个人页面开通 GitHub Sponsors 后，此链接自动生效。
 
 ### 微信赞赏 / USDT (TRC20)
 
