@@ -93,7 +93,7 @@ Launch the translator → start CS2 → the control panel auto-detects the log f
 | Open typing input box | `F7` |
 | Translate and copy to clipboard | `Enter` (inside input box) |
 | Cancel typing | `Esc` |
-| Send in-game | `U` (all) / `Y` (team) → `Ctrl+V` → `Enter` |
+| Send in-game | `Y` (all) / `U` (team) → `Ctrl+V` → `Enter` |
 
 ---
 
